@@ -9,33 +9,41 @@ Email: anjalirameja1993@gmail.com
 GitHub: https://github.com/anjali-shankar
 LinkedIn: https://www.linkedin.com/in/anjali-rameja/
 Google Scholar: https://scholar.google.com/citations?user=86g1wk4AAAAJ
-Looking for: computational materials scientist and scientific machine-learning roles, especially in Bengaluru (biomedical, semiconductor, energy storage, structural alloys, R&D centres)
+Looking for: scientific machine-learning, computational materials and AI training and evaluation roles, in Bengaluru or remote
 
 ## Summary
 
-Computational physicist (PhD) building physics-aware machine-learning surrogates for atomistic simulation. Six years of molecular dynamics and DFT on liquid and glassy metals, and six peer-reviewed papers (one Journal of Applied Physics Featured Article). Since 2026 she has run an end-to-end scientific AI workflow: fine-tuning the MACE-MPA-0 atomistic foundation model on a DFT dataset built for the purpose, deploying it in LAMMPS on multi-node A100 GPUs, and validating it against classical potentials and experiment. She owns the whole loop: data, training, validation, deployment and physics judgement.
+Computational physicist (PhD) building physics-aware machine-learning surrogates for atomistic simulation. Six years of molecular dynamics and DFT on liquid and glassy metals, and six peer-reviewed papers (one Journal of Applied Physics Featured Article). In 2026 she ran an end-to-end scientific AI workflow: fine-tuning the MACE-MPA-0 atomistic foundation model on a DFT dataset she generated, deploying it in LAMMPS on up to 128 A100 GPUs, and validating it against DFT, classical potentials and experiment. She owns the whole loop: data, training, validation, deployment and physics judgement. She also writes and reviews scientific tasks for training and evaluating frontier AI models (Mercor, Turing).
 
-## Current project: Fine-tuning the MACE foundation model for Mg-Ca metallic glasses
+## Current project: Two MACE potentials for Mg-Ca metallic glasses
 
-Independent Researcher. Co-Investigator, PARAM Rudra GPU grant. 2026 to present.
+Independent Researcher. Co-Investigator, PARAM Rudra GPU allocation (National Supercomputing Mission). 2026. Paper in preparation.
 
-- Built a 2,000-structure DFT training set (Quantum ESPRESSO) spanning crystalline, liquid, supercooled and glassy Mg-Ca, with an active-learning round targeting the model's errors.
-- Designed the DFT convergence protocol and an automated SLURM workflow for hundreds of calculations, saving about 1,100 CPU node-hours.
-- Deployed MACE in LAMMPS on multi-node A100 GPUs (libtorch, Kokkos, CUDA), validated against ASE: 96% weak-scaling efficiency on 8 nodes and up to 3.3x throughput from memory tuning.
-- Profiled with Nsight Systems and traced a multi-GPU crash in the LAMMPS Kokkos ML-IAP interface to its root cause, documented for upstream.
-- Showed that zero-shot MACE captures glass local structure the classical 2NN-MEAM potential misses (Mg/Ca icosahedral-centre ratio 3.3 vs 1.0; experiment 5.6).
-- Completion expected November 2026, with a public release of the fine-tuned MLIP; journal publication to follow.
+- Ran 2,251 DFT calculations (Quantum ESPRESSO) on crystalline, liquid, supercooled and glassy Mg-Ca across seven glass compositions, driven by a Python scheduler inside Slurm allocations that packs jobs onto cores or GPUs, retries failed launches, drops faulty GPU nodes, and checks and backs up every result.
+- Fixed the DFT cut-off, smearing and k-point settings on 17 crystal, liquid and glass cells before generating any data.
+- Trained two potentials on the same data: MACE-MPA-0 fine-tuned, and MACE from scratch. Fine-tuning cuts the force error against DFT from 26.6 to 11.4 meV/A.
+- Ran MACE in LAMMPS on PARAM Rudra up to 64 nodes (128 A100 GPUs, 3.1 million atoms) at 94.9% weak-scaling efficiency and 8.3 million atom-steps per second. The NVIDIA container path was 27x faster than the native build; allocator tuning gave up to 3.3x throughput.
+- Profiled with Nsight Systems, traced a multi-GPU crash to the LAMMPS Kokkos ML-IAP communication code, and isolated a failing A100 behind repeated CUDA crashes.
+- Showed that even zero-shot MACE captures glass local structure the classical 2NN-MEAM potential misses (Mg/Ca icosahedral-centre ratio 3.3 vs 1.0; experiment 5.6).
+- Compute campaign finished November 2026. Both potentials will be released with the dataset (MIT and CC BY) alongside the journal paper.
+
+## AI training and evaluation
+
+Writes and reviews expert-level physics, chemistry and atomistic-simulation tasks that frontier AI labs use to train and evaluate models, each with a reference solution and an automated grader: paper-derived scientific coding tasks with rubrics and mutation-tested hidden test suites; containerised agentic and terminal tasks with verifiers; review of other contributors' Terminal-Bench and scientific tasks; adversarial multimodal physics tasks.
+
+### Writer, Science Simulation. Mercor (Remote), November 2026 to present
+Records and narrates her own science-simulation workflows, step by step, as expert material for training AI models.
+
+### Research Quality Specialist / Subject Matter Expert, Physics and Materials. Turing (Remote), June 2026 to present
+Task author and reviewer. Writes and reviews paper-derived scientific coding tasks for frontier-lab clients across electrochemistry, Poisson-Boltzmann electrostatics, thermochemical equilibrium, rovibrational spectroscopy and solid-state chemistry, each with a reference solution, rubric and mutation-tested hidden test suite. Builds agentic LAMMPS tool-use tasks scored on input decks and on RDF, MSD and convergence checks, and reviews Terminal-Bench tasks written by other contributors.
+
+### AI Trainer, Scientific Computing. Aligned (Remote), September to November 2026
+Built containerised terminal-bench style tasks (reference solution, hidden verifier) that test data triage and method choice, for example the sound speed of a binary liquid from six LAMMPS NPT runs of unequal quality.
+
+### AI Trainer, Physics. Handshake AI (Remote), September to November 2026
+Wrote adversarial multimodal physics tasks (a lab image plus an expert prompt) that current vision-language models fail for a nameable physical reason.
 
 ## Experience
-
-### Research Quality Specialist / Subject Matter Expert, Physics and Materials. Turing (Remote), June 2026 to present, 3 projects
-Writes and reviews paper-derived scientific coding tasks for frontier-lab clients across electrochemistry, Poisson-Boltzmann electrostatics, thermochemical equilibrium, rovibrational spectroscopy and solid-state chemistry, each with a reference solution, rubric and mutation-tested hidden test suite. Also builds agentic LAMMPS tool-use tasks scored on input decks and on RDF, MSD and convergence checks.
-
-### AI Trainer, Scientific Computing. Aligned (Remote), September 2026 to present
-Builds containerised terminal-bench style tasks (reference solution, hidden verifier) that test data triage and method choice, for example the sound speed of a binary liquid from six LAMMPS NPT runs of unequal quality.
-
-### AI Trainer, Physics. Handshake AI (Remote), September 2026 to present
-Writes adversarial multimodal physics tasks (a lab image plus an expert prompt) that current vision-language models fail for a nameable physical reason.
 
 ### Doctoral Researcher, Computational Materials Science. Department of Physics, MK Bhavnagar University, February 2020 to January 2026
 Supervisor: Prof. N. K. Bhatt.
@@ -61,12 +69,12 @@ Key findings: glass-transition temperatures of 550 to 689 K for Mg2Ca, Al2Ca and
 
 ## Skills
 
-- Scientific machine learning: atomistic foundation models (MACE-MPA-0 fine-tuning), ML interatomic potentials as surrogates for DFT, training-set design, DFT labelling, active learning, validation against classical potentials and experiment, throughput/scaling/precision benchmarking.
+- Scientific machine learning: atomistic foundation models (MACE-MPA-0 fine-tuning), ML interatomic potentials as surrogates for DFT, training-set design, DFT labelling, validation against classical potentials and experiment, throughput/scaling/precision benchmarking.
 - Physics-based simulation: molecular dynamics in LAMMPS (2NN-MEAM, EAM, Stillinger-Weber, tight binding; 10,000-atom systems, 300 to 5800 K); density functional theory in Quantum ESPRESSO (USPP, convergence protocols); ASE for structure building and workflows.
-- HPC and deployment: SLURM; multi-node A100 GPU cluster (PARAM Rudra, NSM); Nsight Systems profiling; GPU builds of LAMMPS + libtorch + Kokkos + CUDA 12.4; NVIDIA NGC containers; MPI (OpenMPI, srun pmix); Linux, bash, job orchestration for hundreds of runs.
+- HPC and deployment: SLURM; multi-node A100 GPU cluster (PARAM Rudra, NSM; up to 64 nodes / 128 GPUs); Nsight Systems profiling; GPU builds of LAMMPS + libtorch + Kokkos + CUDA 12.4; NVIDIA NGC containers; MPI (OpenMPI, srun pmix); Linux, bash, job orchestration for hundreds of runs.
 - Programming: Python (NumPy, SciPy, Pandas, ASE), PyTorch (MACE training and inference stack), Git.
 - Modeling and analysis: statistical mechanics and mathematical modeling; liquid-state theory; Green-Kubo and Stokes-Einstein transport (diffusion, viscosity); structure and phase transitions (glass transition, RDF, CNA, Voronoi); time-correlation functions; thermophysical and mechanical properties.
-- AI training and evaluation: scientific coding, agentic terminal and multimodal physics tasks; rubrics and hidden test suites (Turing, Aligned, Handshake AI, 2026).
+- AI training and evaluation: scientific coding, agentic terminal (Terminal-Bench) and multimodal physics tasks; task review; reference solutions, rubrics, hidden test suites and Docker verifiers (Mercor, Turing, Aligned, Handshake AI, 2026).
 
 ## Education
 

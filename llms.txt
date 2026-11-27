@@ -1,18 +1,19 @@
 # Anjali S Rameja, PhD
 
-> Computational physicist in Bengaluru, India, building physics-aware machine-learning surrogates for atomistic simulation. Six years of molecular dynamics (LAMMPS) and density functional theory (Quantum ESPRESSO) on liquid and glassy metals, six peer-reviewed papers, and since 2026 an end-to-end workflow fine-tuning the MACE-MPA-0 atomistic foundation model and deploying it on multi-node A100 GPUs. Publishes under the author name "A. Shankar". Open to computational materials scientist and scientific ML roles.
+> Computational physicist in Bengaluru, India, building physics-aware machine-learning surrogates for atomistic simulation. Six years of molecular dynamics (LAMMPS) and density functional theory (Quantum ESPRESSO) on liquid and glassy metals, six peer-reviewed papers, an end-to-end 2026 workflow fine-tuning the MACE-MPA-0 atomistic foundation model and deploying it on up to 128 A100 GPUs, and work writing and reviewing scientific tasks for training and evaluating frontier AI models. Publishes under the author name "A. Shankar". Open to scientific ML, computational materials and AI training and evaluation roles.
 
 Key facts:
 - Also known as: Anjali Shankar, A. Shankar, Anjali Shankarbhai Rameja
 - PhD, Physics (Computational Materials Science), Maharaja Krishnakumarsinhji (MK) Bhavnagar University, 2020 to 2026; supervisor Prof. N. K. Bhatt
-- Current project (independent researcher, 2026 to present): fine-tuning the MACE-MPA-0 foundation model for Mg-Ca metallic glasses (2,000-structure DFT training set; LAMMPS on multi-node A100 GPUs at 96% weak-scaling efficiency on 8 nodes; public model release expected November 2026)
+- Current project (independent researcher, 2026): two MACE potentials for Mg-Ca metallic glasses, fine-tuned from MACE-MPA-0 and trained from scratch (2,251 DFT calculations across seven compositions; fine-tuning cuts force error from 26.6 to 11.4 meV/A; LAMMPS on 64 nodes / 128 A100 GPUs at 94.9% weak-scaling efficiency). Compute finished November 2026; models and dataset to be released with the journal paper, in preparation
+- AI training and evaluation: Writer, Science Simulation at Mercor (November 2026 to present); task author and reviewer (scientific coding, agentic LAMMPS and Terminal-Bench tasks) at Turing (June 2026 to present); earlier AI trainer at Aligned and Handshake AI (September to November 2026)
 - Co-Investigator, PARAM Rudra A100 GPU allocation, National Supercomputing Mission (2026)
 - Journal of Applied Physics Featured Article (2024) on Mg-Ca/Al-Ca bulk metallic glasses for bone grafting
 - Contact: anjalirameja1993@gmail.com
 
 ## Profile
 
-- [Home page](https://anjali-shankar.github.io/): overview, current project, experience, publications, skills
+- [Home page](https://anjali-shankar.github.io/): overview, current project, AI training and evaluation, experience, publications, skills
 - [Full profile for LLMs](https://anjali-shankar.github.io/llms-full.txt): complete CV as plain text
 - [CV (PDF)](https://anjali-shankar.github.io/Anjali_S_Rameja_CV.pdf): two-page CV
 
