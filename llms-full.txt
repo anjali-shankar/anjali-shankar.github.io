@@ -9,7 +9,7 @@ Email: anjalirameja1993@gmail.com
 GitHub: https://github.com/anjali-shankar
 LinkedIn: https://www.linkedin.com/in/anjali-rameja/
 Google Scholar: https://scholar.google.com/citations?user=86g1wk4AAAAJ
-Looking for: scientific machine-learning, computational materials and AI training and evaluation roles, in Bengaluru or remote
+Looking for: scientific machine-learning, HPC/GPU computing, computational materials and AI training and evaluation roles, in Bengaluru or remote
 
 ## Summary
 
@@ -24,7 +24,7 @@ Independent Researcher. Co-Investigator, PARAM Rudra GPU allocation (National Su
 - Trained two potentials on the same data: MACE-MPA-0 fine-tuned, and MACE from scratch. Fine-tuning cuts the force error against DFT from 26.6 to 11.4 meV/A.
 - Ran MACE in LAMMPS on PARAM Rudra up to 64 nodes (128 A100 GPUs, 3.1 million atoms) at 94.9% weak-scaling efficiency and 8.3 million atom-steps per second. The NVIDIA container path was 27x faster than the native build; allocator tuning gave up to 3.3x throughput.
 - Profiled with Nsight Systems, traced a multi-GPU crash to the LAMMPS Kokkos ML-IAP communication code, and isolated a failing A100 behind repeated CUDA crashes.
-- Showed that even zero-shot MACE captures glass local structure the classical 2NN-MEAM potential misses (Mg/Ca icosahedral-centre ratio 3.3 vs 1.0; experiment 5.6).
+- Showed that even zero-shot MACE moves glass local structure toward experiment where the classical 2NN-MEAM potential does not (Mg/Ca icosahedral-centre ratio 3.3 vs 1.0; experiment 5.6).
 - Compute campaign finished November 2026. Both potentials will be released with the dataset (MIT and CC BY) alongside the journal paper.
 
 ## AI training and evaluation

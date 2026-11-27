@@ -1,6 +1,6 @@
 # Anjali S Rameja, PhD
 
-> Computational physicist in Bengaluru, India, building physics-aware machine-learning surrogates for atomistic simulation. Six years of molecular dynamics (LAMMPS) and density functional theory (Quantum ESPRESSO) on liquid and glassy metals, six peer-reviewed papers, an end-to-end 2026 workflow fine-tuning the MACE-MPA-0 atomistic foundation model and deploying it on up to 128 A100 GPUs, and work writing and reviewing scientific tasks for training and evaluating frontier AI models. Publishes under the author name "A. Shankar". Open to scientific ML, computational materials and AI training and evaluation roles.
+> Computational physicist in Bengaluru, India, building physics-aware machine-learning surrogates for atomistic simulation. Six years of molecular dynamics (LAMMPS) and density functional theory (Quantum ESPRESSO) on liquid and glassy metals, six peer-reviewed papers, an end-to-end 2026 workflow fine-tuning the MACE-MPA-0 atomistic foundation model and deploying it on up to 128 A100 GPUs, and work writing and reviewing scientific tasks for training and evaluating frontier AI models. Publishes under the author name "A. Shankar". Open to scientific ML, HPC/GPU computing, computational materials and AI training and evaluation roles.
 
 Key facts:
 - Also known as: Anjali Shankar, A. Shankar, Anjali Shankarbhai Rameja
