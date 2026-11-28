@@ -17,19 +17,20 @@ Computational physicist (PhD) building physics-aware machine-learning surrogates
 
 ## Current project: Two MACE potentials for Mg-Ca metallic glasses
 
-Independent Researcher. Co-Investigator, PARAM Rudra GPU allocation (National Supercomputing Mission). 2026. Paper in preparation.
+Co-Investigator (PI: Prof. N. K. Bhatt), PARAM Rudra A100 GPU allocation, National Supercomputing Mission. August to November 2026. Paper in preparation.
 
-- Ran 2,251 DFT calculations (Quantum ESPRESSO) on crystalline, liquid, supercooled and glassy Mg-Ca across seven glass compositions, driven by a Python scheduler inside Slurm allocations that packs jobs onto cores or GPUs, retries failed launches, drops faulty GPU nodes, and checks and backs up every result.
-- Fixed the DFT cut-off, smearing and k-point settings on 17 crystal, liquid and glass cells before generating any data.
-- Trained two potentials on the same data: MACE-MPA-0 fine-tuned, and MACE from scratch. Fine-tuning cuts the force error against DFT from 26.6 to 11.4 meV/A.
-- Ran MACE in LAMMPS on PARAM Rudra up to 64 nodes (128 A100 GPUs, 3.1 million atoms) at 94.9% weak-scaling efficiency and 8.3 million atom-steps per second. The NVIDIA container path was 27x faster than the native build; allocator tuning gave up to 3.3x throughput.
-- Profiled with Nsight Systems, traced a multi-GPU crash to the LAMMPS Kokkos ML-IAP communication code, and isolated a failing A100 behind repeated CUDA crashes.
-- Showed that even zero-shot MACE moves glass local structure toward experiment where the classical 2NN-MEAM potential does not (Mg/Ca icosahedral-centre ratio 3.3 vs 1.0; experiment 5.6).
+- Ran 2,251 DFT calculations (Quantum ESPRESSO) on crystalline, liquid, supercooled and glassy Mg-Ca across seven glass compositions, after fixing the cut-off, smearing and k-point settings on 17 test cells.
+- Trained two potentials on the same data: MACE-MPA-0 fine-tuned (force error against DFT 11.4 meV/A) and MACE from scratch (13.8 meV/A), against 26.6 meV/A for the zero-shot foundation model.
+- Showed that even zero-shot MACE moves glass local structure toward experiment where the classical 2NN-MEAM potential does not (Mg/Ca icosahedral-centre ratio 3.3 vs 1.0; experiment 5.6, Saksl 2019).
+- Built LAMMPS with libtorch, Kokkos and CUDA 12.4 from source without root access (seven undocumented build failures fixed), built Quantum ESPRESSO 7.5 for GPU with the NVIDIA HPC SDK (CUDA 13.0), deployed NVIDIA's NGC LAMMPS container through Apptainer, and gated every deployment on known-answer tests.
+- Scaled from 1 to 64 nodes (128 A100 GPUs, 3.1 million atoms) at 94.9% weak-scaling efficiency and 8.3 million atom-steps per second; strong scaling on a fixed 393,000-atom system held 95% to 16 nodes. The PyTorch allocator setting expandable_segments gave up to 3.3x throughput.
+- Traced a 27x throughput gap between the native build and NVIDIA's container to a LAMMPS bug that forced the native build onto a slower interface holding 8x fewer atoms per GPU; traced a multi-GPU crash to the LAMMPS Kokkos ML-IAP communication code after eliminating thirteen configurations (defect report with a 30-second reproducer); isolated an A100 with 27 uncorrected ECC errors; fixed multi-node launch failures by switching from PMIx to PMI2.
+- Wrote a Python scheduler that runs inside Slurm allocations (packs jobs by cores or GPUs, predicts walltime, retries failed launches, drops faulty GPU nodes, verifies and backs up results), plus the project's scaling report, run procedures and pre-submission checklist.
 - Compute campaign finished November 2026. Both potentials will be released with the dataset (MIT and CC BY) alongside the journal paper.
 
 ## AI training and evaluation
 
-Writes and reviews expert-level physics, chemistry and atomistic-simulation tasks that frontier AI labs use to train and evaluate models, each with a reference solution and an automated grader: paper-derived scientific coding tasks with rubrics and mutation-tested hidden test suites; containerised agentic and terminal tasks with verifiers; review of other contributors' Terminal-Bench and scientific tasks; adversarial multimodal physics tasks.
+Writes and reviews expert-level physics, chemistry and atomistic-simulation tasks that frontier AI labs use to train and evaluate models, each with a reference solution and an automated grader: paper-derived scientific coding tasks with rubrics and mutation-tested hidden test suites; containerised agentic and terminal tasks with verifiers; review of other contributors' Terminal-Bench and scientific tasks; rubric grading of model responses and failure-mode documentation; narrated expert simulation workflows; adversarial multimodal physics tasks.
 
 ### Writer, Science Simulation. Mercor (Remote), November 2026 to present
 Records and narrates her own science-simulation workflows, step by step, as expert material for training AI models.
@@ -47,14 +48,15 @@ Wrote adversarial multimodal physics tasks (a lab image plus an expert prompt) t
 
 ### Doctoral Researcher, Computational Materials Science. Department of Physics, MK Bhavnagar University, February 2020 to January 2026
 Supervisor: Prof. N. K. Bhatt.
-- Large-scale LAMMPS molecular dynamics on Mg2Ca, Al2Ca, Al4Ca and Ca61Al39 (10,000 atoms, 300 to 1500 K, 2NN-MEAM), and on liquid W and Mo from melting to boiling point (2900 to 5800 K).
+- LAMMPS molecular dynamics on Mg2Ca, Al2Ca, Al4Ca and Ca61Al39 (about 10,000 atoms, 300 to 1500 K, 2NN-MEAM), and on liquid W and Mo from melting to boiling point (2900 to 5800 K).
 - Property extraction: diffusion coefficients, viscosity, glass-transition temperatures, the full elastic suite, thermodynamic properties and structural descriptors (RDF, S(q), CNA) across glassy, supercooled and liquid regimes. Demonstrated Stokes-Einstein breakdown in supercooled metallic glasses.
 - Multi-fidelity cross-validation: Quantum ESPRESSO calculations on the crystalline phases (electronic structure, bonding) used to check MD-derived thermophysical properties against an ab-initio reference.
 - Analysis pipelines: reusable Python (NumPy, SciPy, Pandas) batch post-processing of multi-temperature trajectories: RDF, MSD, VACF, S(q), time-correlation functions (public repo: https://github.com/anjali-shankar/metallic-glass-md).
 - Application impact: established Mg-Ca metallic glasses as candidate biodegradable bone-grafting implants (JAP Featured Article).
+- Helped labmates set up, run and debug their simulations.
 
 ### Visiting Faculty and Lecturer, Physics. MK Bhavnagar University and affiliated colleges, 2015 to 2024
-Taught computational and condensed matter physics (MSc), supervised LAMMPS-based MD dissertations, and ran MD and visualisation workshops.
+Nine years teaching computational and condensed matter physics (MSc); supervised LAMMPS-based MD dissertations, and ran MD and visualisation workshops.
 
 ## Publications (author name: A. Shankar)
 
@@ -84,9 +86,9 @@ Key findings: glass-transition temperatures of 550 to 689 K for Mg2Ca, Al2Ca and
 
 ## Achievements
 
-- PARAM Rudra GPU allocation (National Supercomputing Mission), Co-Investigator, 2026
+- PARAM Rudra GPU allocation (National Supercomputing Mission), Co-Investigator (PI: Prof. N. K. Bhatt), 2026
+- Journal of Applied Physics Featured Article, 2024
 - 1st Prize, Oral Presentation, National Conference at IITE, Gandhinagar, 2022
-- 2nd Prize, Poster Presentation, National Science Symposium, Govt. Science College, Gariyadhar, 2024
 
 ## Workshops and conferences
 

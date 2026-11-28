@@ -5,7 +5,7 @@
 Key facts:
 - Also known as: Anjali Shankar, A. Shankar, Anjali Shankarbhai Rameja
 - PhD, Physics (Computational Materials Science), Maharaja Krishnakumarsinhji (MK) Bhavnagar University, 2020 to 2026; supervisor Prof. N. K. Bhatt
-- Current project (independent researcher, 2026): two MACE potentials for Mg-Ca metallic glasses, fine-tuned from MACE-MPA-0 and trained from scratch (2,251 DFT calculations across seven compositions; fine-tuning cuts force error from 26.6 to 11.4 meV/A; LAMMPS on 64 nodes / 128 A100 GPUs at 94.9% weak-scaling efficiency). Compute finished November 2026; models and dataset to be released with the journal paper, in preparation
+- Current project (Co-Investigator, PARAM Rudra A100 allocation, Aug to Nov 2026): two MACE potentials for Mg-Ca metallic glasses, fine-tuned from MACE-MPA-0 and trained from scratch (2,251 DFT calculations across seven compositions; force error against DFT 11.4 meV/A fine-tuned and 13.8 from scratch, against 26.6 zero-shot; LAMMPS on 64 nodes / 128 A100 GPUs at 94.9% weak-scaling efficiency). Compute finished November 2026; models and dataset to be released with the journal paper, in preparation
 - AI training and evaluation: Writer, Science Simulation at Mercor (November 2026 to present); task author and reviewer (scientific coding, agentic LAMMPS and Terminal-Bench tasks) at Turing (June 2026 to present); earlier AI trainer at Aligned and Handshake AI (September to November 2026)
 - Co-Investigator, PARAM Rudra A100 GPU allocation, National Supercomputing Mission (2026)
 - Journal of Applied Physics Featured Article (2024) on Mg-Ca/Al-Ca bulk metallic glasses for bone grafting

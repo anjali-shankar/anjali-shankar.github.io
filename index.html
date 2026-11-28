@@ -57,7 +57,6 @@
       ],
       "award": [
         "1st Prize, Oral Presentation, National Conference at IITE Gandhinagar (2022)",
-        "2nd Prize, Poster Presentation, National Science Symposium, Govt. Science College Gariyadhar (2024)",
         "Journal of Applied Physics Featured Article (2024)"
       ]
     },
@@ -168,6 +167,8 @@ ul.points strong { color: var(--ink); font-weight: 600; }
 .role { display: grid; grid-template-columns: 170px 1fr; gap: 20px; padding: 18px 0; border-bottom: 1px dashed var(--line); }
 .role:last-child { border-bottom: 0; }
 #ai ul.points { margin-bottom: 14px; }
+.card + .card { margin-top: 16px; }
+.card code { font-size: 14px; }
 .role .when { font-size: 14px; color: var(--ink-3); padding-top: 2px; }
 .role .org { font-size: 14px; color: var(--ink-2); margin: 2px 0 8px; }
 .role p { color: var(--ink-2); margin: 0; }
@@ -244,10 +245,10 @@ header.hero + section { border-top: 0; }
     <div class="nav-right">
       <ul>
         <li><a href="#research">Research</a></li>
-        <li><a href="#ai">AI evaluation</a></li>
-        <li><a href="#code">Code</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#ai">AI evaluation</a></li>
         <li><a href="#publications">Publications</a></li>
+        <li><a href="#code">Code</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -263,11 +264,11 @@ header.hero + section { border-top: 0; }
     <div class="wrap">
       <p class="eyebrow">Computational Physicist &middot; PhD</p>
       <h1>Physics-aware machine learning for atomistic simulation</h1>
-      <p class="lede">I build machine-learning surrogates for atomistic simulation, and I handle the whole loop: DFT data, model training, validation against physics and experiment, and deployment on multi-node GPUs. I also write and review the scientific tasks used to train and test frontier AI models.</p>
+      <p class="lede">I build machine-learning surrogates for atomistic simulation, and I handle the whole loop: DFT data, model training, validation against physics and experiment, and deployment and debugging on multi-node GPU clusters. I also write and review the scientific tasks used to train and test frontier AI models.</p>
       <div class="meta">
         <span>Bengaluru, India</span>
         <span>Publishes as <em>A. Shankar</em></span>
-        <span>Open to scientific ML, HPC/GPU computing, computational materials and AI evaluation roles</span>
+        <span>Open to scientific ML and HPC/GPU roles, plus computational materials and AI evaluation</span>
       </div>
       <div class="actions">
         <a class="btn primary" href="/Anjali_S_Rameja_CV.pdf">
@@ -285,11 +286,11 @@ header.hero + section { border-top: 0; }
     <div class="wrap">
       <h2>About</h2>
       <p>I'm a computational physicist with a PhD in computational materials science. I have spent six years running molecular dynamics and density functional theory on liquid and glassy metals, and I have six peer-reviewed papers, including a <em>Journal of Applied Physics</em> Featured Article on Mg-Ca metallic glasses as biodegradable bone-graft materials.</p>
-      <p>In 2026 I built an end-to-end scientific-AI workflow. I fine-tuned the <strong>MACE-MPA-0</strong> atomistic foundation model on a DFT dataset I generated for the job, deployed it in LAMMPS on up to 128 A100 GPUs, and checked it against DFT, classical potentials and experiment.</p>
-      <p>Alongside the research I work in <strong>AI training and evaluation</strong>. I write and review physics, chemistry and simulation tasks that frontier AI models are trained and tested on, each with a reference solution and an automated grader.</p>
+      <p>In 2026 I ran an end-to-end scientific-ML project on a national supercomputer. I generated a DFT dataset, trained MACE machine-learning potentials, deployed them in LAMMPS on up to 128 A100 GPUs, and debugged the stack down to a failing GPU and a bug in LAMMPS itself.</p>
+      <p>I also write and review physics, chemistry and simulation tasks that frontier AI models are trained and tested on. From 2015 to 2024 I taught physics, supervised MD dissertations and ran hands-on simulation workshops, and I helped labmates set up and debug their simulations.</p>
       <div class="stats">
-        <div class="stat"><b>6</b><span>peer-reviewed papers</span></div>
-        <div class="stat"><b>6 yrs</b><span>MD and DFT on liquid and glassy metals</span></div>
+        <div class="stat"><b>6</b><span>peer-reviewed papers, incl. a JAP Featured Article</span></div>
+        <div class="stat"><b>2,251</b><span>DFT calculations, automated on Slurm</span></div>
         <div class="stat"><b>94.9%</b><span>weak-scaling efficiency on 128 A100 GPUs</span></div>
         <div class="stat"><b>2.3&times;</b><span>lower force error than zero-shot MACE</span></div>
       </div>
@@ -301,17 +302,66 @@ header.hero + section { border-top: 0; }
       <h2>Current project</h2>
       <article class="card">
         <h3>Two MACE potentials for Mg-Ca metallic glasses</h3>
-        <p class="sub">Independent Researcher &middot; Co-I, PARAM Rudra GPU allocation &middot; 2026 &middot; paper in preparation</p>
+        <p class="sub">Co-Investigator (PI: Prof. N. K. Bhatt), PARAM Rudra A100 allocation, National Supercomputing Mission &middot; Aug to Nov 2026 &middot; paper in preparation</p>
         <ul class="points">
-          <li><strong>Training data.</strong> I ran 2,251 DFT calculations (Quantum ESPRESSO) on crystalline, liquid, supercooled and glassy Mg-Ca across seven glass compositions. A Python scheduler I wrote ran them inside Slurm allocations: it packs jobs onto cores or GPUs, retries failed launches, drops faulty GPU nodes, and checks and backs up every result.</li>
-          <li><strong>DFT protocol.</strong> I fixed the cut-off, smearing and k-point settings on 17 crystal, liquid and glass cells before generating any data, so every label is comparable with every other.</li>
-          <li><strong>Two potentials.</strong> I trained a fine-tuned MACE-MPA-0 and a from-scratch MACE on the same data. Fine-tuning cuts the force error against DFT from 26.6 to 11.4 meV/&Aring;.</li>
-          <li><strong>GPU scaling.</strong> MACE runs in LAMMPS on PARAM Rudra (National Supercomputing Mission). It reached 64 nodes (128 A100s, 3.1 million atoms) at 94.9% weak-scaling efficiency and 8.3 million atom-steps per second. NVIDIA's container path was 27&times; faster than the native build, and allocator tuning gave up to 3.3&times; throughput.</li>
-          <li><strong>Debugging.</strong> I profiled with Nsight Systems, traced a multi-GPU crash to the LAMMPS Kokkos ML-IAP communication code, and isolated a failing A100 behind repeated CUDA crashes.</li>
-          <li><strong>Physics validation.</strong> Even zero-shot, MACE moves the glass local structure toward experiment where the classical 2NN-MEAM potential does not: a Mg/Ca icosahedral-centre ratio of 3.3 against 1.0, with experiment at 5.6.</li>
-          <li><strong>Status.</strong> The compute campaign finished in November 2026. Both potentials are packaged and checksummed. They will be released with the dataset (MIT and CC BY) alongside the journal paper.</li>
+          <li><strong>Training data.</strong> I ran 2,251 DFT calculations (Quantum ESPRESSO) on crystalline, liquid, supercooled and glassy Mg-Ca across seven glass compositions, after fixing the cut-off, smearing and k-point settings on 17 test cells so every label is comparable.</li>
+          <li><strong>Two potentials.</strong> I trained a fine-tuned MACE-MPA-0 and a from-scratch MACE on the same data. Their force errors against DFT are 11.4 and 13.8 meV/&Aring;, against 26.6 meV/&Aring; for the zero-shot foundation model.</li>
+          <li><strong>Physics validation.</strong> Even zero-shot, MACE moves the glass's local structure toward experiment where the classical 2NN-MEAM potential does not: a Mg/Ca icosahedral-centre ratio of 3.3 against 1.0, with experiment at 5.6 (Saksl 2019).</li>
+          <li><strong>Status.</strong> The compute campaign finished in November 2026. Both potentials are packaged and checksummed, and will be released with the dataset (MIT and CC BY) alongside the journal paper.</li>
         </ul>
       </article>
+      <article class="card">
+        <h3>GPU deployment and debugging on PARAM Rudra</h3>
+        <p class="sub">The engineering behind the project</p>
+        <ul class="points">
+          <li><strong>Built and validated.</strong> I built LAMMPS with libtorch, Kokkos and CUDA 12.4 from source without root access, fixing seven undocumented build failures, built Quantum ESPRESSO 7.5 for GPU with the NVIDIA HPC SDK (CUDA 13.0), and deployed NVIDIA's NGC LAMMPS container through Apptainer. Every deployment was gated on known-answer tests before production.</li>
+          <li><strong>Scaling.</strong> From 1 to 64 nodes (128 A100s, 3.1 million atoms) at 94.9% weak-scaling efficiency and 8.3 million atom-steps per second; strong scaling on a fixed 393,000-atom system held 95% to 16 nodes. Setting the PyTorch allocator to <code>expandable_segments</code> gave up to 3.3&times; throughput and doubled per-GPU capacity on one build.</li>
+          <li><strong>Root causes.</strong> I traced a 27&times; throughput gap between the native build and NVIDIA's container to a LAMMPS bug that forced the native build onto a slower interface holding 8&times; fewer atoms per GPU, and moved production to the container. I traced a multi-GPU crash to the LAMMPS Kokkos ML-IAP communication code after eliminating thirteen configurations, and wrote a defect report with a 30-second reproducer. I isolated an A100 with 27 uncorrected ECC errors behind repeated CUDA crashes, and fixed multi-node launch failures by switching from PMIx to PMI2.</li>
+          <li><strong>Automation.</strong> A Python scheduler I wrote runs inside Slurm allocations: it packs jobs onto cores or GPUs, predicts walltime, retries failed launches, drops faulty GPU nodes, and checks and backs up every result. I also wrote the project's scaling report, run procedures and a pre-submission checklist.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+
+      <div class="role">
+        <div class="when">Aug to Nov 2026</div>
+        <div>
+          <h3>Co-Investigator, PARAM Rudra GPU allocation</h3>
+          <div class="org">National Supercomputing Mission, C-DAC Bengaluru &middot; PI: Prof. N. K. Bhatt</div>
+          <p>The MACE project above: DFT data, model training, multi-node GPU deployment and debugging.</p>
+        </div>
+      </div>
+
+      <div class="role">
+        <div class="when">Jun 2026 to present</div>
+        <div>
+          <h3>AI Training and Evaluation, Scientific Computing (contract)</h3>
+          <div class="org">Turing (Jun 2026 to present) &middot; Mercor (Nov 2026 to present) &middot; earlier Aligned and Handshake AI (Sep to Nov 2026) &middot; Remote</div>
+          <p>Expert tasks in physics, chemistry and simulation for training and evaluating frontier AI models. <a href="#ai">Details below</a>.</p>
+        </div>
+      </div>
+
+      <div class="role">
+        <div class="when">Feb 2020 to Jan 2026</div>
+        <div>
+          <h3>Doctoral Researcher, Computational Materials Science</h3>
+          <div class="org">Department of Physics, MK Bhavnagar University &middot; Supervisor: Prof. N. K. Bhatt</div>
+          <p>I ran LAMMPS molecular dynamics on Mg<sub>2</sub>Ca, Al<sub>2</sub>Ca, Al<sub>4</sub>Ca and Ca<sub>61</sub>Al<sub>39</sub> glasses (about 10,000 atoms, 300 to 1500 K, 2NN-MEAM), and on liquid W and Mo from melting to boiling point (2900 to 5800 K). I extracted diffusion, viscosity, glass-transition temperatures, elastic and thermodynamic properties and structure (RDF, S(q), CNA), showed Stokes-Einstein breakdown in supercooled metallic glasses, cross-checked against Quantum ESPRESSO, and built reusable Python analysis pipelines (<a href="https://github.com/anjali-shankar/metallic-glass-md">metallic-glass-md</a>). I also helped labmates set up, run and debug their simulations.</p>
+        </div>
+      </div>
+
+      <div class="role">
+        <div class="when">2015 to 2024</div>
+        <div>
+          <h3>Visiting Faculty and Lecturer, Physics</h3>
+          <div class="org">MK Bhavnagar University and affiliated colleges</div>
+          <p>Nine years teaching computational and condensed matter physics at MSc level. I supervised LAMMPS-based MD dissertations and ran hands-on workshops on MD and visualisation.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -320,47 +370,12 @@ header.hero + section { border-top: 0; }
       <h2>AI training and evaluation</h2>
       <p>I write and review expert-level tasks in physics, chemistry and atomistic simulation that frontier AI labs use to train and evaluate their models. Each task is built to catch a model that sounds right but is physically wrong, and it ships with a reference solution and an automated grader.</p>
       <ul class="points">
-        <li><strong>Scientific coding tasks.</strong> Paper-derived problems split into subproblems, with Python reference solutions, rubrics and mutation-tested hidden test suites.</li>
+        <li><strong>Scientific coding tasks.</strong> Paper-derived problems in electrochemistry, electrostatics, thermochemistry, spectroscopy and solid-state chemistry, split into subproblems, with Python reference solutions, rubrics and mutation-tested hidden test suites.</li>
         <li><strong>Agentic and terminal tasks.</strong> Containerised (Docker) tasks in which a model plans, runs and debugs simulations such as LAMMPS, graded by automated verifiers.</li>
-        <li><strong>Review.</strong> I review other contributors' Terminal-Bench and scientific tasks for physical correctness, solvability and whether the grader actually tests what the prompt asks.</li>
-        <li><strong>Multimodal physics.</strong> Adversarial image-plus-prompt tasks that vision-language models fail for a specific, nameable physical reason.</li>
+        <li><strong>Review and grading.</strong> I review other contributors' Terminal-Bench and scientific tasks for physical correctness, solvability and whether the grader tests what the prompt asks, grade model responses against rubrics, and document failure modes for model teams.</li>
+        <li><strong>Narrated workflows and multimodal tasks.</strong> I record and narrate my own simulation workflows as expert material for training, and wrote adversarial image-plus-prompt physics tasks that vision-language models fail.</li>
       </ul>
-
-      <div class="role">
-        <div class="when">Nov 2026 to present</div>
-        <div>
-          <h3>Writer, Science Simulation</h3>
-          <div class="org">Mercor &middot; Remote</div>
-          <p>I record and narrate my own science-simulation workflows, step by step, as expert material for training AI models.</p>
-        </div>
-      </div>
-
-      <div class="role">
-        <div class="when">Jun 2026 to present</div>
-        <div>
-          <h3>Research Quality Specialist / Subject Matter Expert, Physics and Materials</h3>
-          <div class="org">Turing &middot; Remote &middot; task author and reviewer</div>
-          <p>I write and review paper-derived scientific coding tasks for frontier-lab clients. Topics include electrochemistry, Poisson-Boltzmann electrostatics, thermochemical equilibrium, rovibrational spectroscopy and solid-state chemistry. I also build agentic LAMMPS tool-use tasks, and I review Terminal-Bench tasks written by other contributors.</p>
-        </div>
-      </div>
-
-      <div class="role">
-        <div class="when">Sep to Nov 2026</div>
-        <div>
-          <h3>AI Trainer, Scientific Computing</h3>
-          <div class="org">Aligned &middot; Remote</div>
-          <p>I built containerised terminal-bench style tasks, each with a reference solution and a hidden verifier. They tested data triage and choice of method on realistic simulation outputs.</p>
-        </div>
-      </div>
-
-      <div class="role">
-        <div class="when">Sep to Nov 2026</div>
-        <div>
-          <h3>AI Trainer, Physics</h3>
-          <div class="org">Handshake AI &middot; Remote</div>
-          <p>I wrote adversarial multimodal physics tasks: a lab image plus an expert prompt that current vision-language models get wrong.</p>
-        </div>
-      </div>
+      <p class="muted small">Turing, task author and reviewer (Jun 2026 to present) &middot; Mercor, Writer, Science Simulation (Nov 2026 to present) &middot; Aligned and Handshake AI, AI trainer (Sep to Nov 2026).</p>
     </div>
   </section>
 
@@ -384,50 +399,10 @@ header.hero + section { border-top: 0; }
     </div>
   </section>
 
-  <section id="code">
-    <div class="wrap">
-      <h2>Open source</h2>
-      <article class="card repo">
-        <figure>
-          <img src="/assets/partial_gr.png" width="1500" height="600" loading="lazy" alt="Partial radial distribution functions of Mg2Ca at 300 K (glass) and 1200 K (liquid). The split second peak in the glass washes out in the liquid.">
-          <figcaption>Mg<sub>2</sub>Ca partial RDFs. The split second peak at 300 K is the structural signature of the glass, and it is gone by 1200 K.</figcaption>
-        </figure>
-        <h3><a href="https://github.com/anjali-shankar/metallic-glass-md">anjali-shankar/metallic-glass-md</a></h3>
-        <p class="sub">LAMMPS inputs and Python analysis behind the JAP 2024 and JPCM 2025 papers</p>
-        <p>It contains the published input decks (glass-transition quench, Green-Kubo viscosity, VACF/MSD, tensile), plus one small command-line script per physical quantity: partial S(q), Green-Kubo versus Einstein diffusion, and vibrational density of states. Sample Mg<sub>2</sub>Ca data at 13 temperatures is included, so every script runs out of the box.</p>
-        <div class="chips"><span>LAMMPS</span><span>Python</span><span>Molecular dynamics</span><span>Metallic glass</span></div>
-      </article>
-    </div>
-  </section>
-
-  <section id="experience">
-    <div class="wrap">
-      <h2>Experience</h2>
-
-      <div class="role">
-        <div class="when">Feb 2020 to Jan 2026</div>
-        <div>
-          <h3>Doctoral Researcher, Computational Materials Science</h3>
-          <div class="org">Department of Physics, MK Bhavnagar University &middot; Supervisor: Prof. N. K. Bhatt</div>
-          <p>I ran large-scale LAMMPS molecular dynamics on Mg<sub>2</sub>Ca, Al<sub>2</sub>Ca, Al<sub>4</sub>Ca and Ca<sub>61</sub>Al<sub>39</sub> (10,000 atoms, 300 to 1500 K, 2NN-MEAM), and on liquid W and Mo from melting to boiling point (2900 to 5800 K). I extracted diffusion, viscosity, glass-transition temperatures, elastic and thermodynamic properties and structure (RDF, S(q), CNA), and showed Stokes-Einstein breakdown in supercooled metallic glasses. I cross-checked the results against Quantum ESPRESSO calculations and built reusable Python analysis pipelines (<a href="https://github.com/anjali-shankar/metallic-glass-md">metallic-glass-md</a>).</p>
-        </div>
-      </div>
-
-      <div class="role">
-        <div class="when">2015 to 2024</div>
-        <div>
-          <h3>Visiting Faculty and Lecturer, Physics</h3>
-          <div class="org">MK Bhavnagar University and affiliated colleges</div>
-          <p>I taught computational and condensed matter physics at MSc level, supervised LAMMPS-based MD dissertations, and ran workshops on MD and visualisation.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="publications">
     <div class="wrap">
       <h2>Publications</h2>
-      <p class="muted small">Published under the author name <strong>A. Shankar</strong>. <a href="https://scholar.google.com/citations?user=86g1wk4AAAAJ">Google Scholar profile</a>.</p>
+      <p class="muted small">Four journal articles and two conference proceedings, published under the author name <strong>A. Shankar</strong>. <a href="https://scholar.google.com/citations?user=86g1wk4AAAAJ">Google Scholar profile</a>.</p>
       <ol class="pubs">
         <li>
           <a class="title" href="https://iopscience.iop.org/article/10.1088/1361-648X/adfcac/meta">Atomic mass transport in binary metallic glasses: a case study of Mg<sub>2</sub>Ca, Al<sub>2</sub>Ca and Al<sub>4</sub>Ca</a><br>
@@ -457,33 +432,45 @@ header.hero + section { border-top: 0; }
     </div>
   </section>
 
+  <section id="code">
+    <div class="wrap">
+      <h2>Open source</h2>
+      <article class="card repo">
+        <figure>
+          <img src="/assets/partial_gr.png" width="1500" height="600" loading="lazy" alt="Partial radial distribution functions of Mg2Ca at 300 K (glass) and 1200 K (liquid). The split second peak in the glass washes out in the liquid.">
+          <figcaption>Mg<sub>2</sub>Ca partial RDFs. The split second peak at 300 K is the structural signature of the glass, and it is gone by 1200 K.</figcaption>
+        </figure>
+        <h3><a href="https://github.com/anjali-shankar/metallic-glass-md">anjali-shankar/metallic-glass-md</a></h3>
+        <p class="sub">LAMMPS inputs and Python analysis behind the JAP 2024 and JPCM 2025 papers</p>
+        <p>It contains the published input decks (glass-transition quench, Green-Kubo viscosity, VACF/MSD, tensile), plus one small command-line script per physical quantity: partial S(q), Green-Kubo versus Einstein diffusion, and vibrational density of states. Sample Mg<sub>2</sub>Ca data at 13 temperatures is included, so every script runs out of the box, and the outputs are checked against the published numbers. The diffusion script computes every coefficient two ways and flags an unconverged Green-Kubo integral instead of reporting it.</p>
+        <div class="chips"><span>LAMMPS</span><span>Python</span><span>Molecular dynamics</span><span>Metallic glass</span></div>
+      </article>
+    </div>
+  </section>
+
   <section id="skills">
     <div class="wrap">
       <h2>Skills</h2>
       <div class="skills">
         <div>
           <h3>Scientific machine learning</h3>
-          <div class="chips"><span>MACE-MPA-0 fine-tuning</span><span>ML interatomic potentials</span><span>DFT training-set design</span><span>From-scratch MACE training</span><span>Validation vs experiment</span><span>Scaling benchmarks</span></div>
+          <div class="chips"><span>MACE fine-tuning</span><span>From-scratch MLIP training</span><span>DFT training-set design</span><span>Validation against DFT and experiment</span></div>
         </div>
         <div>
-          <h3>Physics-based simulation</h3>
-          <div class="chips"><span>LAMMPS</span><span>2NN-MEAM / EAM</span><span>Stillinger-Weber</span><span>Tight binding</span><span>Quantum ESPRESSO</span><span>ASE</span></div>
+          <h3>Simulation and analysis</h3>
+          <div class="chips"><span>LAMMPS</span><span>Quantum ESPRESSO</span><span>ASE</span><span>2NN-MEAM / EAM</span><span>Green-Kubo transport</span><span>RDF / S(q) / CNA / Voronoi</span><span>Statistical mechanics</span></div>
         </div>
         <div>
-          <h3>HPC and deployment</h3>
-          <div class="chips"><span>SLURM</span><span>Multi-node A100 (128 GPUs)</span><span>Kokkos + CUDA 12.4</span><span>Apptainer</span><span>libtorch</span><span>Nsight Systems</span><span>NVIDIA NGC</span><span>OpenMPI</span></div>
+          <h3>HPC and GPU</h3>
+          <div class="chips"><span>Slurm</span><span>OpenMPI / HPC-X</span><span>NVIDIA A100</span><span>CUDA</span><span>Kokkos</span><span>libtorch</span><span>Apptainer + NGC</span><span>Docker</span><span>Nsight Systems</span><span>Spack</span></div>
         </div>
         <div>
           <h3>Programming</h3>
-          <div class="chips"><span>Python</span><span>NumPy / SciPy / Pandas</span><span>PyTorch</span><span>Bash</span><span>Git</span></div>
-        </div>
-        <div>
-          <h3>Modeling and analysis</h3>
-          <div class="chips"><span>Statistical mechanics</span><span>Liquid-state theory</span><span>Green-Kubo transport</span><span>Stokes-Einstein</span><span>RDF / S(q) / CNA / Voronoi</span><span>Time correlation functions</span></div>
+          <div class="chips"><span>Python</span><span>NumPy / SciPy / Pandas</span><span>PyTorch</span><span>Bash</span><span>CMake</span><span>Git</span></div>
         </div>
         <div>
           <h3>AI training and evaluation</h3>
-          <div class="chips"><span>Scientific coding tasks</span><span>Terminal-Bench tasks</span><span>Task review</span><span>Reference solutions</span><span>Rubrics</span><span>Hidden test suites</span><span>Docker verifiers</span><span>Multimodal physics</span></div>
+          <div class="chips"><span>Scientific coding tasks</span><span>Terminal-Bench tasks</span><span>Task review</span><span>Rubric grading</span><span>Hidden test suites</span><span>Docker verifiers</span></div>
         </div>
       </div>
     </div>
@@ -506,13 +493,13 @@ header.hero + section { border-top: 0; }
         <h2>Recognition</h2>
         <dl class="list">
           <dt>PARAM Rudra A100 allocation (NSM)</dt>
-          <dd>Co-Investigator &middot; 2026</dd>
+          <dd>Co-Investigator (PI: Prof. N. K. Bhatt) &middot; 2026</dd>
+          <dt>Journal of Applied Physics Featured Article</dt>
+          <dd>Mg-Ca metallic glasses for bone grafting &middot; 2024</dd>
           <dt>1st Prize, Oral Presentation</dt>
           <dd>National Conference at IITE, Gandhinagar &middot; 2022</dd>
-          <dt>2nd Prize, Poster Presentation</dt>
-          <dd>National Science Symposium, Govt. Science College, Gariyadhar &middot; 2024</dd>
           <dt>Workshops and schools</dt>
-          <dd>ICTP Young Researchers' Workshop on ML for Materials (2022); ICTP Total Energy and Force Methods (2021); IISc Creep and Fracture conference (2024); IIT Kharagpur MD and glass-science courses (2020, 2021); 9 conference presentations</dd>
+          <dd>ICTP Young Researchers' Workshop on Machine Learning for Materials (2022); 9 conference presentations (2020 to 2024)</dd>
         </dl>
       </div>
     </div>
